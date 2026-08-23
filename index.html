@@ -6,6 +6,10 @@
   }
 </script>
 
+<style>
+body {font-size: 50px;}
+</style>
+
 <div id="app">
   <button @click="showDialog=true">+</button>
 	<div v-show="showDialog">
@@ -17,6 +21,7 @@
   	{{ item.pname }} ，数量 {{ item.count }} ，比率 {{((item.count/total*100).toFixed(2)+'').padStart(6,'&nbsp;')}}%&nbsp;
 		 <button @click="item.count--;total--">-1</button>&nbsp;
 		<button  @click="item.count++;total++">+1</button>
+		<div>&nbsp;</div>
 	</li>
 </div>
 
