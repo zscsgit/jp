@@ -1,0 +1,36 @@
+<script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+</script>
+
+<div id="app">
+  <button @click="showDialog=true">+</button>
+	<div v-show="showDialog">
+		<input  v-model="nm"></input>
+		<button @click="items.push({pname:nm+'',count:0});nm='';showDialog=false">添加</button>&nbsp;
+	</div>
+	总数: {{total}}
+	<li v-for="(item, index) in items">
+  	{{ item.pname }} ，数量 {{ item.count }} ，比率 {{((item.count/total*100).toFixed(2)+'').padStart(6,'&nbsp;')}}%&nbsp;
+		 <button @click="item.count--;total--">-1</button>&nbsp;
+		<button  @click="item.count++;total++">+1</button>
+	</li>
+</div>
+
+<script type="module">
+  import { createApp } from 'vue'
+
+  createApp({
+    data() {
+      return {
+        total: 0,
+    	items: [],
+			showDialog:false,
+			nm:''
+      }
+    }
+  }).mount('#app')
+</script>
